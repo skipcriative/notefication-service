@@ -1,32 +1,21 @@
+
 package com.skip.email_service.infra;
 
-import com.amazonaws.auth.AWSStaticCredentialsProvider;
-import com.amazonaws.auth.BasicAWSCredentials;
 import com.amazonaws.services.simpleemail.AmazonSimpleEmailService;
 import com.amazonaws.services.simpleemail.AmazonSimpleEmailServiceClientBuilder;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 
 @Configuration
+@Profile("aws")
 public class AwsSesConfig {
 
-    @Value("${awsRegion}")
-    private String awsRegion;
-
-    @Value("${awsAccessKeyId}")
-    private String awsAccessKeyId;
-
-    @Value("${awsSecretKey}")
-    private String awsSecretKey;
-
     @Bean
-    public AmazonSimpleEmailService amazonSimpleEmailService(){
-        BasicAWSCredentials awsCredentials = new BasicAWSCredentials(awsAccessKeyId, awsSecretKey);
+    public AmazonSimpleEmailService amazonSimpleEmailService() {
 
         return AmazonSimpleEmailServiceClientBuilder.standard()
-                .withRegion(awsRegion)
-                .withCredentials(new AWSStaticCredentialsProvider(awsCredentials))
+                .withRegion(System.getenv("AWS_REGION"))
                 .build();
     }
 }
